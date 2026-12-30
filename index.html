@@ -4,13 +4,8 @@
   <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-7WYS5RZS0M"></script>
 <style>
-  .features4 {
-    display: block;
-  }
-
-  .features4 .container {
-    display: block;
-  }
+  .features4 { display: block; }
+  .features4 .container { display: block; }
 
   .features4 > .container > .row {
     display: flex !important;
@@ -18,11 +13,12 @@
     align-items: stretch !important;
     margin-left: -15px;
     margin-right: -15px;
-    margin-bottom: 2rem;
+    margin-bottom: 1rem;
   }
 
   .features4 .col-12.col-lg-6,
-  .features4 .col-12.col-lg-4 {
+  .features4 .col-12.col-lg-4,
+  .features4 .col-12.col-lg-12 {
     display: flex !important;
     flex-direction: column;
     padding-left: 15px;
@@ -37,80 +33,87 @@
     width: 100%;
     background: #f5f5f5;
     padding: 2rem;
-    border-radius: 12px;
+    border-radius: 14px;
+    border: 1px solid #ececec;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.03);
     transition: transform 0.2s ease, box-shadow 0.2s ease;
   }
 
-  .features4 .card-wrapper > .row {
-    margin: 0 !important;
-    flex: 1;
-    display: flex !important;
-    flex-direction: column;
-  }
-
-  .features4 .card-wrapper .col-12 {
-    flex: 1;
-    display: flex !important;
-    flex-direction: column;
-  }
-
-  .features4 .text-wrapper {
-    display: flex !important;
-    flex-direction: column;
-    flex: 1;
-    height: 100%;
-  }
-
-  .features4 .mbr-text.mb-5 {
-    margin-bottom: 0 !important;
-    flex: 1;
-  }
-
-  .features4 .mbr-section-btn {
-    margin-top: auto;
-    padding-top: 1.5rem;
-  }
+  .features4 .card-wrapper > .row { margin: 0 !important; flex: 1; display: flex !important; flex-direction: column; }
+  .features4 .card-wrapper .col-12 { flex: 1; display: flex !important; flex-direction: column; padding: 0; }
+  .features4 .text-wrapper { display: flex !important; flex-direction: column; flex: 1; height: 100%; }
+  .features4 .mbr-text.mb-5 { margin-bottom: 0 !important; flex: 0 0 auto; }
+  .features4 .mbr-section-btn { margin-top: auto; padding-top: 1.5rem; }
 
   .features4 .card-wrapper:hover {
     transform: translateY(-4px);
-    box-shadow: 0 12px 30px rgba(0,0,0,0.08);
+    box-shadow: 0 14px 34px rgba(0,0,0,0.08);
   }
 
   .features4.cid-taL8OYEFwk,
   .features4.cid-taL98kcuVK,
-  .features4.cid-stanford {
-    padding-bottom: 1rem;
-  }
+  .features4.cid-stanford { padding-top: 2rem; padding-bottom: 0.5rem; }
 
   @media (max-width: 991px) {
     .features4 .col-12.col-lg-6,
-    .features4 .col-12.col-lg-4 {
-      margin-bottom: 1.5rem;
-    }
+    .features4 .col-12.col-lg-4,
+    .features4 .col-12.col-lg-12 { margin-bottom: 1.5rem; }
   }
-  /* Small section label above the Stanford clubs */
-  .section-label { font-family: 'Jost', sans-serif; font-size: 0.85rem; letter-spacing: 0.12em; text-transform: uppercase; color: #767676; margin: 0 0 1rem; }
 
-  /* Publication highlight inside the Our Voice card */
-  .pub-highlight { display: flex; gap: 1rem; align-items: center; background: #ffffff; border-radius: 10px; padding: 0.9rem 1rem; margin-top: 1rem; text-decoration: none !important; color: inherit !important; border: 1px solid #e6e6e6; transition: box-shadow 0.2s ease; }
-  .pub-highlight:hover { box-shadow: 0 6px 18px rgba(0,0,0,0.08); }
-  .pub-highlight img { width: 64px; height: auto; border-radius: 3px; box-shadow: 0 4px 10px rgba(0,0,0,0.18); flex-shrink: 0; }
-  .pub-highlight .pub-kicker { display: block; font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: #767676; margin-bottom: 0.2rem; }
-  .pub-highlight .pub-title { display: block; font-weight: 500; font-size: 0.95rem; line-height: 1.35; }
-  .pub-highlight .pub-book { display: block; font-size: 0.82rem; color: #767676; margin-top: 0.2rem; }
+  /* Hero: larger headshot + quick-glance chips */
+  .hero-headshot { clip-path: circle(); height: 380px; width: auto; max-width: 100%; display: block; margin: 0 auto; object-fit: cover; }
+  @media (max-width: 991px) { .hero-headshot { height: 280px; margin-bottom: 1.5rem; } }
+  .hero-chips { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.25rem; padding: 0; list-style: none; }
+  .hero-chips li { font-family: 'Jost', sans-serif; font-size: 0.85rem; letter-spacing: 0.02em; background: #f5f5f5; border: 1px solid #e6e6e6; color: #444; border-radius: 999px; padding: 0.3rem 0.85rem; }
+
+  /* Section headings */
+  .section-label { display: flex; align-items: center; gap: 0.9rem; font-family: 'Jost', sans-serif; font-size: 0.9rem; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: #767676; margin: 0 0 1.25rem; }
+  .section-label::after { content: ""; flex: 1; height: 1px; background: #e2e2e2; }
+
+  /* Proof highlights (publications, approvals, certifications...) */
+  .proofs { display: flex; flex-direction: column; gap: 0.75rem; margin-top: 1.25rem; }
+  .proof { display: flex; gap: 1rem; align-items: center; background: #ffffff; border-radius: 10px; padding: 0.85rem 1rem; text-decoration: none !important; color: inherit !important; border: 1px solid #e6e6e6; transition: box-shadow 0.2s ease, transform 0.2s ease; font-family: 'Jost', sans-serif; }
+  a.proof:hover { box-shadow: 0 6px 18px rgba(0,0,0,0.08); transform: translateY(-1px); }
+  .proof-thumb { flex-shrink: 0; width: 104px; height: 68px; border-radius: 6px; overflow: hidden; background: #f0f0f0; border: 1px solid #ececec; display: flex; align-items: center; justify-content: center; }
+  .proof-thumb img { width: 100%; height: 100%; object-fit: cover; object-position: top center; display: block; }
+  .proof-thumb.cover { width: 64px; height: auto; border: 0; background: none; overflow: visible; }
+  .proof-thumb.cover img { height: auto; border-radius: 3px; box-shadow: 0 4px 10px rgba(0,0,0,0.18); }
+  .proof-thumb.glyph, .proof-thumb.fallback { width: 52px; height: 52px; border-radius: 50%; background: #232323; border: 0; }
+  .proof-thumb.glyph::after, .proof-thumb.fallback::after { content: attr(data-glyph); color: #fff; font-size: 1.35rem; line-height: 1; }
+  .proof-thumb.play { position: relative; }
+  .proof-thumb.play::before { content: "▶"; position: absolute; color: #fff; font-size: 1rem; background: rgba(0,0,0,0.55); width: 30px; height: 30px; border-radius: 50%; display: flex; align-items: center; justify-content: center; padding-left: 3px; }
+  .proof-kicker { display: block; font-size: 0.72rem; letter-spacing: 0.09em; text-transform: uppercase; color: #767676; margin-bottom: 0.2rem; }
+  .proof-title { display: block; font-weight: 500; font-size: 0.95rem; line-height: 1.35; color: #232323; }
+  .proof-sub { display: block; font-size: 0.82rem; color: #767676; margin-top: 0.2rem; line-height: 1.35; }
+  @media (max-width: 480px) { .proof-thumb { width: 80px; height: 56px; } .proof-thumb.cover { width: 52px; } }
 
   /* Link preview popover */
-  .link-preview { position: fixed; z-index: 9999; width: 300px; background: #ffffff; border-radius: 12px; box-shadow: 0 14px 40px rgba(0,0,0,0.18); overflow: hidden; pointer-events: none; opacity: 0; transform: translateY(6px); transition: opacity 0.15s ease, transform 0.15s ease; font-family: 'Jost', sans-serif; }
-  .link-preview.show { opacity: 1; transform: translateY(0); }
-  .link-preview.pinned { pointer-events: auto; }
-  .link-preview .lp-shot { height: 165px; background: #f5f5f5 center top / cover no-repeat; display: flex; align-items: center; justify-content: center; color: #999; font-size: 0.85rem; }
+  .link-preview { position: fixed; z-index: 9999; width: 440px; max-width: calc(100vw - 24px); background: #ffffff; border-radius: 14px; box-shadow: 0 18px 50px rgba(0,0,0,0.22); overflow: hidden; pointer-events: none; opacity: 0; transform: translateY(6px); transition: opacity 0.15s ease, transform 0.15s ease; font-family: 'Jost', sans-serif; }
+  .link-preview.show { opacity: 1; transform: translateY(0); pointer-events: auto; }
+  .link-preview .lp-shot { height: 250px; background: #f5f5f5 center top / cover no-repeat; display: flex; align-items: center; justify-content: center; color: #999; font-size: 0.9rem; border-bottom: 1px solid #eee; }
   .link-preview .lp-shot.loaded .lp-status { display: none; }
-  .link-preview .lp-body { padding: 0.75rem 0.9rem 0.9rem; }
-  .link-preview .lp-site { display: flex; align-items: center; gap: 6px; font-size: 0.78rem; color: #767676; margin-bottom: 0.2rem; }
+  .link-preview .lp-body { padding: 0.9rem 1.1rem 1rem; }
+  .link-preview .lp-site { display: flex; align-items: center; gap: 6px; font-size: 0.78rem; color: #767676; margin-bottom: 0.25rem; }
   .link-preview .lp-site img { width: 14px; height: 14px; border-radius: 3px; }
-  .link-preview .lp-title { font-weight: 500; font-size: 0.95rem; line-height: 1.3; color: #232323; }
-  .link-preview .lp-open { display: none; margin-top: 0.6rem; font-size: 0.85rem; color: #232323; text-decoration: underline; }
-  .link-preview.pinned .lp-open { display: inline-block; }
+  .link-preview .lp-title { font-weight: 500; font-size: 1.05rem; line-height: 1.3; color: #232323; }
+  .link-preview .lp-desc { font-size: 0.88rem; line-height: 1.45; color: #555; margin: 0.4rem 0 0; }
+  .link-preview .lp-actions { display: flex; gap: 1rem; align-items: center; margin-top: 0.75rem; }
+  .link-preview .lp-actions a, .link-preview .lp-actions button { font: inherit; font-size: 0.85rem; color: #232323; background: none; border: 0; padding: 0; text-decoration: underline; cursor: pointer; }
+  .link-preview .lp-expand { display: none; }
+  .link-preview.embeddable .lp-expand { display: inline; }
+  @media (max-width: 480px) { .link-preview .lp-shot { height: 190px; } }
+  .link-preview.compact .lp-shot { height: 130px; }
+
+  /* Lightbox for embeddable documents / video */
+  .lightbox { position: fixed; inset: 0; z-index: 10000; background: rgba(20,20,20,0.82); display: none; align-items: center; justify-content: center; padding: 3vh 3vw; }
+  .lightbox.open { display: flex; }
+  .lightbox-inner { position: relative; width: min(1000px, 100%); height: min(86vh, 100%); background: #fff; border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; font-family: 'Jost', sans-serif; }
+  .lightbox-inner.video { height: auto; aspect-ratio: 16 / 9; max-height: 86vh; }
+  .lightbox-bar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0.6rem 1rem; border-bottom: 1px solid #eee; font-size: 0.9rem; }
+  .lightbox-bar .lb-title { font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #232323; }
+  .lightbox-bar .lb-actions { display: flex; gap: 1rem; flex-shrink: 0; }
+  .lightbox-bar a, .lightbox-bar button { font: inherit; color: #232323; background: none; border: 0; padding: 0; text-decoration: underline; cursor: pointer; }
+  .lightbox iframe { flex: 1; width: 100%; border: 0; }
 </style>
 <script>
   window.dataLayer = window.dataLayer || [];
@@ -150,9 +153,9 @@
   
 </head>
 <body>
-  
+
 <section data-bs-version="5.1" class="menu cid-s48OLK6784" once="menu" id="menu1-h">
-    
+
   <nav class="navbar navbar-dropdown navbar-fixed-top">
     <div class="container d-flex justify-content-between align-items-center">
       <div class="navbar-brand">
@@ -165,19 +168,11 @@
 </section>
 
 <section data-bs-version="5.1" class="image1 cid-taL5pZTUQm" id="image1-l">
-    
-
-    
-    
-
     <div class="container">
         <div class="row align-items-center">
-            <div class="col-12 col-lg-4">
+            <div class="col-12 col-lg-5">
                 <div class="image-wrapper">
-                    <img src="assets/images/vivek_rajdev_headshot.jpg" style="clip-path: circle(); height: 275px; width: auto; display: block;
-                    margin-left: auto;
-                    margin-right: auto;"  alt="Vivek Rajdev headshot">
-                    
+                    <img src="assets/images/vivek_rajdev_headshot.jpg" class="hero-headshot" alt="Vivek Rajdev headshot">
                 </div>
             </div>
             <div class="col-12 col-lg">
@@ -185,96 +180,12 @@
                     <h3 class="mbr-section-title mbr-fonts-style mb-3 display-2">
                         <strong>About Me</strong></h3>
                     <p class="mbr-text mbr-fonts-style display-7">Hi! I’m Vivek, a student at Stanford University with a passion for studying the intersections of Data Science, Political Science, Public Policy, Education, Sociology, and more. Feel free to explore some of the work I’ve done, and don’t hesitate to reach out using the links below. Thanks so much for stopping by!</p>
-                </div>
-            </div>
-        </div>
-    </div>
-</section>
-
-<section data-bs-version="5.1" class="features4 cid-taL8OYEFwk" id="features5-m">
-
-    
-    <div class="container">
-        <div class="row">
-            <div class="col-12 col-lg-6">
-                <div class="card-wrapper">
-                    <div class="row">
-                        <div class="col-12">
-                            <div class="text-wrapper">
-                                
-                                <h5 class="card-title mbr-fonts-style display-5">
-                                    <strong>Our Voice Initative at Stanford University School of Medicine</strong></h5>
-                                <p class="mbr-text mbr-fonts-style mb-5 display-4">I piloted and helped developed a standardized impact-evaluation framework for adolescent-led Our Voice (OV) projects, drawing on case studies and applications of the methodology across diverse communities. The framework was developed with close guidance and mentorship from three advisors throughout the research process, and I authored and defended a thesis examining its development and application. The work was designed to strengthen how community engagement, implementation, health-related outcomes, and built-environment impacts can be assessed within adolescent-led OV projects, while recognizing the methodological limitations and needed adapatations for implementation. I also facilitated a conservation-focused pilot exploring how the OV methodology could be adapted for integration into national scouting programs. Findings from this work are now published in a Springer Nature book, where I am the primary author of Chapter 22.
-                                    <a class="pub-highlight" href="https://link.springer.com/chapter/10.1007/978-3-032-38298-6_22" target="_blank" data-preview="Chapter 22: Empowering Youth Through the Our Voice Method">
-                                        <img src="https://media.springernature.com/w153/springer-static/cover/book/978-3-032-38298-6.jpg" alt="Book cover: Community Voices Building Healthier Choices Together" loading="lazy">
-                                        <span>
-                                            <span class="pub-kicker">Published · Primary Author</span>
-                                            <span class="pub-title">Empowering Youth Through the Our Voice Method: A Pilot Study Exploring Youth-Led Community Advocacy, Fremont, California</span>
-                                            <span class="pub-book">Ch. 22 in <em>Community Voices Building Healthier Choices Together</em> (Springer Nature, 2026)</span>
-                                        </span>
-                                    </a>
-                                </p>
-                                <div class="mbr-section-btn"><a href="https://link.springer.com/chapter/10.1007/978-3-032-38298-6_22" target="_blank" class="btn btn-secondary display-4" data-preview="Chapter 22 on Springer Nature">Published Chapter</a><a href="https://med.stanford.edu/ourvoice.html" target="_blank" class="btn btn-secondary display-4">Our Voice General Site</a><a href="https://drive.google.com/file/d/16lopc1qzwgXBaQ_ja5z_nFVfBMRwLyfS/view?usp=sharing" target="_blank" class="btn btn-secondary display-4">Thesis Defense Slides</a><a href="https://drive.google.com/file/d/1q9ZcpaD8QAtKiDSNtGz0YYbmzppXTvMQ/view?usp=sharing" target="_blank" class="btn btn-secondary display-4">Successfully Defended Paper</a></div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="col-12 col-lg-6">
-                <div class="card-wrapper">
-                    <div class="row">
-                        <div class="col-12">
-                            <div class="text-wrapper">
-                                
-                                <h5 class="card-title mbr-fonts-style display-5">
-                                    <strong>Speech and Debate</strong></h5>
-                                <p class="mbr-text mbr-fonts-style mb-5 display-4">As founder, president, and coach of my school’s Speech and Debate team, I built the program from the ground up—growing it from just 4 students to over 35 (nearly 20% of our school), raising $13,000+ in funding, and coaching teammates to over 20 tournament wins and national-level recognition. I’ve ranked among the top speakers nationally, including placing 11th in Impromptu at the 2024 National Individual Events Tournament of Champions and earning top placements in Extemporaneous Speaking and World Schools Debate at NSDA Nationals, the Tournament of Champions, and NCFL Nationals. I was part of one of only four teams to receive a perfect seed at NSDA Nationals, and the only team to defeat the eventual champions, Team China Gold. Beyond competition, I led initiatives to promote public speaking across campus—organizing school-wide events and designing curriculum to teach rhetorical and argumentative skills. I also helped secure a university-level coach for the team to further institutionalize the program. Most recently, I became the first high school student selected to serve as a Lab Assistant for the Harvard Debate Council Summer Workshops, where I worked alongside college faculty to teach public speaking and argumentation, coached students to finals, judged in-person tournament rounds, and received formal commendation from the program's leadership.<br><br></p>
-                                <div class="mbr-section-btn"><a href="https://www.speechanddebate.org/student-leadership-council/#:~:text=Vivek%20Rajdev,Lab%20School%2C%20CA" target="_blank" class="btn btn-secondary display-4">National Council Bio</a><a href="https://www.speechanddebate.org/student-leadership-council/" target="_blank" class="btn btn-secondary display-4">National Council Info</a></div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-</section>
-
-<section data-bs-version="5.1" class="features4 cid-taL98kcuVK" id="features5-o">
-
-    
-
-    
-    
-    <div class="container">
-        <div class="row">
-            <div class="col-12 col-lg-6">
-                <div class="card-wrapper">
-                    <div class="row">
-                        <div class="col-12">
-                            <div class="text-wrapper">
-                                
-                                <h5 class="card-title mbr-fonts-style display-5">
-                                    <strong>The Student Life Center</strong></h5>
-                                <p class="mbr-text mbr-fonts-style mb-5 display-4">Over the past three years, I’ve led the creation and growth of the Khan Lab School Student Life Center as part of a multi-year for-credit Cornerstone project. The Center now serves as a vital student-led hub on campus, encompassing two key services: the Khanvenience Store and the Tutoring Center. I co-founded the Store in 2021 as part of my first-year Cornerstone, designing and launching a fully student-run system that has since expanded into a popular on-campus retail space. In 2024, I launched the Tutoring Center through my final Cornerstone, formalizing academic support systems for peers across disciplines—especially in college-level math, science, and humanities courses. The Tutoring Center now offers peer-led review sessions, and is actively expanding to support AP coursework, standardized test prep, and more, all rooted in the peer-to-peer learning ethos that defines KLS.</p>
-                                <div class="mbr-section-btn"><a href="https://sites.google.com/khanlabschool.org/viveks2024-25cornerstone/home" target="_blank" class="btn btn-secondary display-4">Cornerstone Info</a><a href="https://sites.google.com/khanlabschool.org/khanvenience/home " target="_blank" class="btn btn-secondary display-4">The Student Store</a><a href="https://sites.google.com/khanlabschool.org/thevillasquare/academics/tutoring?authuser=0" target="_blank" class="btn btn-secondary display-4">Tutoring Info</a></div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="col-12 col-lg-6">
-                <div class="card-wrapper">
-                    <div class="row">
-                        <div class="col-12">
-                            <div class="text-wrapper">
-                                <h5 class="card-title mbr-fonts-style display-5">
-                                    <strong>Scouting America</strong></h5>
-                                <p class="mbr-text mbr-fonts-style mb-5 display-4">I’ve been involved in Scouting since first grade and am an Eagle Scout and two-time Senior Patrol Leader of Troop 447, one of Fremont’s oldest and most established troops. Being elected SPL twice—an uncommon honor in our troop—reflects the leadership and trust I’ve built over years of service. I’ve doubled recruitment, expanded troop engagement, and organized key events including annual calendars, campouts, service projects, and fundraisers like our pancake breakfast, which raised over $4,500. I’ve also signed off on over 100 advancement requirements and mentored younger Scouts in core skills like first aid, navigation, cooking, and community responsibility. In Summer 2024, I was one of the few Scouts invited to serve as a Counselor-in-Training at Camp Royaneh, the oldest Boy Scout camp west of the Mississippi, where I worked on the Nature team teaching conservation and environmental ethics.</p>
-                                <div class="mbr-section-btn"><a href="https://www.troopwebhost.org/Troop447Fremont/" target="_blank" class="btn btn-secondary display-4">Troop 447</a><a href="https://drive.google.com/file/d/105UyHe7ThZeGkoLYNwS7zFaLBligWfy1/view?usp=sharing" target="_blank" class="btn btn-secondary display-4">Royaneh Certification</a></div>
-                            </div>
-                        </div>
-
-                    </div>
+                    <ul class="hero-chips" aria-label="Highlights">
+                        <li>Stanford University</li>
+                        <li>Published Author</li>
+                        <li>Eagle Scout</li>
+                        <li>National Speech &amp; Debate</li>
+                    </ul>
                 </div>
             </div>
         </div>
@@ -292,8 +203,8 @@
                             <div class="text-wrapper">
                                 <h5 class="card-title mbr-fonts-style display-5">
                                     <strong>Stanford Pre-Business Association</strong></h5>
-                                <p class="mbr-text mbr-fonts-style mb-5 display-4">A member of Stanford’s largest undergraduate business organization, where student teams take on hands-on client projects across consulting, finance, marketing, and tech.</p>
-                                <div class="mbr-section-btn"><a href="https://spba.groups.stanford.edu/" target="_blank" class="btn btn-secondary display-4" data-preview="Stanford Pre-Business Association">SPBA Site</a></div>
+                                <p class="mbr-text mbr-fonts-style mb-5 display-4">A member of Stanford’s premier undergraduate business organization, where student teams take on hands-on client projects across consulting, finance, marketing, and tech.</p>
+                                <div class="mbr-section-btn"><a href="https://spba.groups.stanford.edu/" target="_blank" class="btn btn-secondary display-4" data-preview="Stanford Pre-Business Association" data-desc="Stanford’s undergraduate business organization: student teams run client projects in consulting, finance, marketing, and tech, alongside speaker events and professional development.">SPBA Site</a></div>
                             </div>
                         </div>
                     </div>
@@ -306,8 +217,8 @@
                             <div class="text-wrapper">
                                 <h5 class="card-title mbr-fonts-style display-5">
                                     <strong>Cardinal Policy Group</strong></h5>
-                                <p class="mbr-text mbr-fonts-style mb-5 display-4">A member of a student-run policy research group that helps California legislators and policy organizations research social issues and develop solutions.</p>
-                                <div class="mbr-section-btn"><a href="https://www.cardinalpolicygroup.com/" target="_blank" class="btn btn-secondary display-4" data-preview="Stanford Cardinal Policy Group">CPG Site</a><a href="https://www.cardinalpolicygroup.com/policyreports" target="_blank" class="btn btn-secondary display-4" data-preview="Cardinal Policy Group Reports">Policy Reports</a></div>
+                                <p class="mbr-text mbr-fonts-style mb-5 display-4">A member of a student-run policy research group that helps state and national legislators and policy organizations research social, technological, and economic issues and develop solutions.</p>
+                                <div class="mbr-section-btn"><a href="https://www.cardinalpolicygroup.com/" target="_blank" class="btn btn-secondary display-4" data-preview="Stanford Cardinal Policy Group" data-desc="A student-run policy research group at Stanford that partners with legislators and policy organizations to research issues and draft solutions.">CPG Site</a><a href="https://www.cardinalpolicygroup.com/policyreports" target="_blank" class="btn btn-secondary display-4" data-preview="Cardinal Policy Group Reports" data-desc="A library of the group’s published policy reports and briefs, written by student research teams for their policy partners.">Policy Reports</a></div>
                             </div>
                         </div>
                     </div>
@@ -321,7 +232,162 @@
                                 <h5 class="card-title mbr-fonts-style display-5">
                                     <strong>Stanford Scholars of Finance</strong></h5>
                                 <p class="mbr-text mbr-fonts-style mb-5 display-4">A member of the Stanford chapter of a national organization focused on developing principled, values-driven leaders in finance.</p>
-                                <div class="mbr-section-btn"><a href="https://scholarsoffinance.org/" target="_blank" class="btn btn-secondary display-4" data-preview="Scholars of Finance">SOF Site</a><a href="https://www.instagram.com/sof.stanford/" target="_blank" class="btn btn-secondary display-4" data-preview="@sof.stanford on Instagram">Stanford Chapter</a></div>
+                                <div class="mbr-section-btn"><a href="https://scholarsoffinance.org/" target="_blank" class="btn btn-secondary display-4" data-preview="Scholars of Finance" data-desc="A national student organization with university chapters, focused on developing principled, values-driven leaders in finance.">SOF Site</a><a href="https://www.instagram.com/sof.stanford/" target="_blank" class="btn btn-secondary display-4" data-preview="@sof.stanford on Instagram" data-desc="The Stanford chapter’s Instagram, with chapter events, recruiting, and member updates.">Stanford Chapter</a></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section data-bs-version="5.1" class="features4 cid-taL8OYEFwk" id="features5-m">
+    <div class="container">
+        <p class="section-label">Research &amp; Publications</p>
+        <div class="row">
+            <div class="col-12 col-lg-6">
+                <div class="card-wrapper">
+                    <div class="row">
+                        <div class="col-12">
+                            <div class="text-wrapper">
+
+                                <h5 class="card-title mbr-fonts-style display-5">
+                                    <strong>Our Voice Initative at Stanford University School of Medicine</strong></h5>
+                                <p class="mbr-text mbr-fonts-style mb-5 display-4">I piloted and helped developed a standardized impact-evaluation framework for adolescent-led Our Voice (OV) projects, drawing on case studies and applications of the methodology across diverse communities. The framework was developed with close guidance and mentorship from three advisors throughout the research process, and I authored and defended a thesis examining its development and application. The work was designed to strengthen how community engagement, implementation, health-related outcomes, and built-environment impacts can be assessed within adolescent-led OV projects, while recognizing the methodological limitations and needed adapatations for implementation. I also facilitated a conservation-focused pilot exploring how the OV methodology could be adapted for integration into national scouting programs. Findings from this work are now published in a Springer Nature book, where I am the primary author of Chapter 22. Beyond this, I helped adapt the OV method for a humanitarian setting abroad and co-authored a research poster presented at a Stanford global health convening. Through OV’s county partnership, I also consulted with San Mateo County’s walkable-infrastructure team alongside Mark Fenton, a national public health and active-transportation consultant, joining walk audits to evaluate their data collection and synthesis methods.</p>
+                                <div class="proofs">
+                                    <a class="proof" href="https://link.springer.com/chapter/10.1007/978-3-032-38298-6_22" target="_blank" data-preview="Chapter 22: Empowering Youth Through the Our Voice Method" data-desc="A pilot study of youth-led community advocacy using the Our Voice citizen-science method, published as Chapter 22 of Community Voices Building Healthier Choices Together (Springer Nature).">
+                                        <span class="proof-thumb cover" data-glyph="📖"><img src="https://media.springernature.com/w153/springer-static/cover/book/978-3-032-38298-6.jpg" alt="Book cover: Community Voices Building Healthier Choices Together" loading="lazy" onerror="this.parentNode.classList.add('fallback');this.remove()"></span>
+                                        <span>
+                                            <span class="proof-kicker">Published · Primary Author</span>
+                                            <span class="proof-title">Empowering Youth Through the Our Voice Method: A Pilot Study Exploring Youth-Led Community Advocacy, Fremont, California</span>
+                                            <span class="proof-sub">Ch. 22 in <em>Community Voices Building Healthier Choices Together</em> (Springer Nature, 2026)</span>
+                                        </span>
+                                    </a>
+                                    <a class="proof" href="https://drive.google.com/file/d/14U7iV5IwFVzrLbSSvf8Zy0BoMbN6rBNa/view" target="_blank" data-preview="Research poster: Our Voice in a humanitarian setting" data-desc="Co-authored poster on adapting the Our Voice citizen-science method for a humanitarian setting abroad, presented at a Stanford global health research convening.">
+                                        <span class="proof-thumb" data-glyph="📄"><img src="https://drive.google.com/thumbnail?id=14U7iV5IwFVzrLbSSvf8Zy0BoMbN6rBNa&amp;sz=w400" alt="" loading="lazy" onerror="this.parentNode.classList.add('fallback');this.remove()"></span>
+                                        <span>
+                                            <span class="proof-kicker">Presented · Co-Author</span>
+                                            <span class="proof-title">Research poster: adapting Our Voice for a humanitarian setting</span>
+                                            <span class="proof-sub">Stanford global health research convening</span>
+                                        </span>
+                                    </a>
+                                </div>
+                                <div class="mbr-section-btn"><a href="https://link.springer.com/chapter/10.1007/978-3-032-38298-6_22" target="_blank" class="btn btn-secondary display-4" data-preview="Chapter 22 on Springer Nature" data-desc="The published chapter on Springer Nature’s site, with the abstract, author details, and citation.">Published Chapter</a><a href="https://med.stanford.edu/ourvoice.html" target="_blank" class="btn btn-secondary display-4" data-preview="Our Voice · Stanford Medicine" data-desc="Stanford Medicine’s Our Voice initiative: a citizen-science method where community members document their surroundings and advocate for healthier local environments.">Our Voice General Site</a><a href="https://drive.google.com/file/d/16lopc1qzwgXBaQ_ja5z_nFVfBMRwLyfS/view?usp=sharing" target="_blank" class="btn btn-secondary display-4" data-preview="Thesis defense slides" data-desc="The slide deck from my thesis defense on the impact-evaluation framework for adolescent-led Our Voice projects. Use Expand to flip through it here.">Thesis Defense Slides</a><a href="https://drive.google.com/file/d/1q9ZcpaD8QAtKiDSNtGz0YYbmzppXTvMQ/view?usp=sharing" target="_blank" class="btn btn-secondary display-4" data-preview="Successfully defended paper" data-desc="The full thesis paper on developing and applying the impact-evaluation framework. Use Expand to read it here.">Successfully Defended Paper</a></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-12 col-lg-6">
+                <div class="card-wrapper">
+                    <div class="row">
+                        <div class="col-12">
+                            <div class="text-wrapper">
+                                <h5 class="card-title mbr-fonts-style display-5">
+                                    <strong>Plant Genomics Research</strong></h5>
+                                <p class="mbr-text mbr-fonts-style mb-5 display-4">Through a university-based research program, I analyzed raw DNA sequences from an aquatic plant species, drawing biological insights from the scientific literature to support nucleotide filtering and protein use-case assessments. I implemented data-cleaning algorithms and diagnostic processes to identify high-quality novel sequences, and developed and applied statistical models to accurately assign bases to Sanger-sequenced clones. Using bioinformatics tools, I located potential protein-coding regions and generated protein-match analyses to understand each sequence’s likely function within the plant. I published the filtered clone data and findings as primary author in public nucleotide repositories.</p>
+                                <div class="proofs">
+                                    <a class="proof" href="https://www.ncbi.nlm.nih.gov/nuccore/2810151889" target="_blank" data-preview="Published nucleotide record (GenBank)" data-desc="A published GenBank record of an annotated, quality-filtered clone sequence, listing me as primary author, in NCBI’s public nucleotide database.">
+                                        <span class="proof-thumb glyph" data-glyph="🧬"></span>
+                                        <span>
+                                            <span class="proof-kicker">Published · Primary Author</span>
+                                            <span class="proof-title">Annotated nucleotide sequence record</span>
+                                            <span class="proof-sub">GenBank · National Center for Biotechnology Information</span>
+                                        </span>
+                                    </a>
+                                </div>
+                                <div class="mbr-section-btn"><a href="https://www.ncbi.nlm.nih.gov/nuccore/2810151889" target="_blank" class="btn btn-secondary display-4" data-preview="Published nucleotide record (GenBank)" data-desc="The public GenBank entry for a sequence I filtered, annotated, and submitted as primary author.">Published Sequence</a></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section data-bs-version="5.1" class="features4 cid-taL98kcuVK" id="features5-o">
+    <div class="container">
+        <p class="section-label">Leadership &amp; Service</p>
+        <div class="row">
+            <div class="col-12 col-lg-6">
+                <div class="card-wrapper">
+                    <div class="row">
+                        <div class="col-12">
+                            <div class="text-wrapper">
+
+                                <h5 class="card-title mbr-fonts-style display-5">
+                                    <strong>Speech and Debate</strong></h5>
+                                <p class="mbr-text mbr-fonts-style mb-5 display-4">As founder, president, and coach of my school’s Speech and Debate team, I built the program from the ground up—growing it from just 4 students to over 35 (nearly 20% of our school), raising $13,000+ in funding, and coaching teammates to over 20 tournament wins and national-level recognition. I’ve ranked among the top speakers nationally, including placing 11th in Impromptu at the 2024 National Individual Events Tournament of Champions and earning top placements in Extemporaneous Speaking and World Schools Debate at NSDA Nationals, the Tournament of Champions, and NCFL Nationals. I was part of one of only four teams to receive a perfect seed at NSDA Nationals, and the only team to defeat the eventual champions, Team China Gold. Beyond competition, I led initiatives to promote public speaking across campus—organizing school-wide events and designing curriculum to teach rhetorical and argumentative skills. I also helped secure a university-level coach for the team to further institutionalize the program. Most recently, I became the first high school student selected to serve as a Lab Assistant for the Harvard Debate Council Summer Workshops, where I worked alongside college faculty to teach public speaking and argumentation, coached students to finals, judged in-person tournament rounds, and received formal commendation from the program's leadership.</p>
+                                <div class="proofs">
+                                    <a class="proof" href="https://www.youtube.com/watch?v=xBwxs7aC8xM" target="_blank" data-preview="Roundtable: youth perspectives on politics &amp; media" data-desc="Recording of an alumni-association roundtable where I was one of four invited student speakers, discussing youth perspectives on politics, media, and agency for making change. Use Expand to watch it here.">
+                                        <span class="proof-thumb play" data-glyph="▶"><img src="https://i.ytimg.com/vi/xBwxs7aC8xM/hqdefault.jpg" alt="" loading="lazy" onerror="this.parentNode.classList.add('fallback');this.remove()"></span>
+                                        <span>
+                                            <span class="proof-kicker">Featured Speaker</span>
+                                            <span class="proof-title">Youth perspectives on politics, media, and agency for change</span>
+                                            <span class="proof-sub">Invited student panelist · Roundtable recording</span>
+                                        </span>
+                                    </a>
+                                    <div class="proof">
+                                        <span class="proof-thumb glyph" data-glyph="🤝"></span>
+                                        <span>
+                                            <span class="proof-kicker">National Initiative · Founder &amp; Lead</span>
+                                            <span class="proof-title">Sister-school mentorship program</span>
+                                            <span class="proof-sub">Pairs new and under-resourced speech and debate teams with established programs for student-led coaching and knowledge sharing</span>
+                                        </span>
+                                    </div>
+                                </div>
+                                <div class="mbr-section-btn"><a href="https://www.speechanddebate.org/student-leadership-council/#:~:text=Vivek%20Rajdev,Lab%20School%2C%20CA" target="_blank" class="btn btn-secondary display-4" data-preview="National Council Bio" data-desc="My bio on the national Student Leadership Council page, alongside the other student council members.">National Council Bio</a><a href="https://www.speechanddebate.org/student-leadership-council/" target="_blank" class="btn btn-secondary display-4" data-preview="National Council Info" data-desc="Overview of the national Student Leadership Council: student representatives who advise on and lead initiatives for speech and debate programs nationwide.">National Council Info</a></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-12 col-lg-6">
+                <div class="card-wrapper">
+                    <div class="row">
+                        <div class="col-12">
+                            <div class="text-wrapper">
+
+                                <h5 class="card-title mbr-fonts-style display-5">
+                                    <strong>The Student Life Center</strong></h5>
+                                <p class="mbr-text mbr-fonts-style mb-5 display-4">Over the past three years, I’ve led the creation and growth of the Khan Lab School Student Life Center as part of a multi-year for-credit Cornerstone project. The Center now serves as a vital student-led hub on campus, encompassing two key services: the Khanvenience Store and the Tutoring Center. I co-founded the Store in 2021 as part of my first-year Cornerstone, designing and launching a fully student-run system that has since expanded into a popular on-campus retail space. In 2024, I launched the Tutoring Center through my final Cornerstone, formalizing academic support systems for peers across disciplines—especially in college-level math, science, and humanities courses. The Tutoring Center now offers peer-led review sessions, and is actively expanding to support AP coursework, standardized test prep, and more, all rooted in the peer-to-peer learning ethos that defines KLS.</p>
+                                <div class="proofs">
+                                    <a class="proof" href="https://sites.google.com/khanlabschool.org/viveks2024-25cornerstone/home" target="_blank" data-preview="Cornerstone project site" data-desc="The project site for my final Cornerstone, documenting the Tutoring Center’s goals, milestones, and outcomes as an approved for-credit capstone.">
+                                        <span class="proof-thumb" data-glyph="✓"><img src="https://image.thum.io/get/width/400/crop/700/noanimate/https://sites.google.com/khanlabschool.org/viveks2024-25cornerstone/home" alt="" loading="lazy" onerror="this.parentNode.classList.add('fallback');this.remove()"></span>
+                                        <span>
+                                            <span class="proof-kicker">Approved · For-Credit Capstone</span>
+                                            <span class="proof-title">Multi-year Cornerstone project: The Student Life Center</span>
+                                            <span class="proof-sub">Student Store (2021) and Tutoring Center (2024)</span>
+                                        </span>
+                                    </a>
+                                </div>
+                                <div class="mbr-section-btn"><a href="https://sites.google.com/khanlabschool.org/viveks2024-25cornerstone/home" target="_blank" class="btn btn-secondary display-4" data-preview="Cornerstone Info" data-desc="The project site for my final Cornerstone: the plan, milestones, and outcomes behind launching the Tutoring Center.">Cornerstone Info</a><a href="https://sites.google.com/khanlabschool.org/khanvenience/home" target="_blank" class="btn btn-secondary display-4" data-preview="The Student Store" data-desc="The student-run store’s site, with its products, hours, and how the store is staffed and run by students.">The Student Store</a><a href="https://sites.google.com/khanlabschool.org/thevillasquare/academics/tutoring?authuser=0" target="_blank" class="btn btn-secondary display-4" data-preview="Tutoring Info" data-desc="Information on the peer-led Tutoring Center: subjects covered, review sessions, and how students can get help.">Tutoring Info</a></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-12 col-lg-12">
+                <div class="card-wrapper">
+                    <div class="row">
+                        <div class="col-12">
+                            <div class="text-wrapper">
+                                <h5 class="card-title mbr-fonts-style display-5">
+                                    <strong>Scouting America</strong></h5>
+                                <p class="mbr-text mbr-fonts-style mb-5 display-4">I’ve been involved in Scouting since first grade and am an Eagle Scout and two-time Senior Patrol Leader of Troop 447, one of Fremont’s oldest and most established troops. Being elected SPL twice—an uncommon honor in our troop—reflects the leadership and trust I’ve built over years of service. I’ve doubled recruitment, expanded troop engagement, and organized key events including annual calendars, campouts, service projects, and fundraisers like our pancake breakfast, which raised over $4,500. I’ve also signed off on over 100 advancement requirements and mentored younger Scouts in core skills like first aid, navigation, cooking, and community responsibility. In Summer 2024, I was one of the few Scouts invited to serve as a Counselor-in-Training at Camp Royaneh, the oldest Boy Scout camp west of the Mississippi, where I worked on the Nature team teaching conservation and environmental ethics.</p>
+                                <div class="proofs">
+                                    <a class="proof" href="https://drive.google.com/file/d/105UyHe7ThZeGkoLYNwS7zFaLBligWfy1/view?usp=sharing" target="_blank" data-preview="Counselor-in-Training certification" data-desc="My certification for serving as a Counselor-in-Training on a summer camp’s Nature team, teaching conservation and environmental ethics. Use Expand to view it here.">
+                                        <span class="proof-thumb" data-glyph="🏕"><img src="https://drive.google.com/thumbnail?id=105UyHe7ThZeGkoLYNwS7zFaLBligWfy1&amp;sz=w400" alt="" loading="lazy" onerror="this.parentNode.classList.add('fallback');this.remove()"></span>
+                                        <span>
+                                            <span class="proof-kicker">Certified · Counselor-in-Training</span>
+                                            <span class="proof-title">Nature &amp; conservation program staff, Summer 2024</span>
+                                            <span class="proof-sub">Eagle Scout · Two-time Senior Patrol Leader</span>
+                                        </span>
+                                    </a>
+                                </div>
+                                <div class="mbr-section-btn"><a href="https://www.troopwebhost.org/Troop447Fremont/" target="_blank" class="btn btn-secondary display-4" data-preview="Troop 447" data-desc="The troop’s site, with its calendar, events, and information for Scouts and families.">Troop 447</a><a href="https://drive.google.com/file/d/105UyHe7ThZeGkoLYNwS7zFaLBligWfy1/view?usp=sharing" target="_blank" class="btn btn-secondary display-4" data-preview="Royaneh Certification" data-desc="My Counselor-in-Training certification from summer camp staff. Use Expand to view it here.">Royaneh Certification</a></div>
                             </div>
                         </div>
                     </div>
@@ -332,47 +398,82 @@
 </section>
 
 <section data-bs-version="5.1" class="footer3 cid-taL3ZPvjwo" once="footers" id="footer3-k"><div class="container"><div class="media-container-row"><a href="https://www.linkedin.com/in/vivrajdev/" target="_blank" rel="noopener noreferrer" aria-label="Vivek Rajdev on LinkedIn" title="LinkedIn" style="display:inline-block;line-height:0;opacity:.85;"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="36" height="36" fill="#ffffff" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a></div></div></section>
-  
-  
+
 <!-- Link preview popover (hover on desktop, first tap on touch) -->
 <div class="link-preview" id="link-preview" aria-hidden="true">
   <div class="lp-shot" id="lp-shot"><span class="lp-status" id="lp-status">Loading preview…</span></div>
   <div class="lp-body">
     <div class="lp-site"><img id="lp-fav" alt=""><span id="lp-host"></span></div>
     <div class="lp-title" id="lp-title"></div>
-    <a class="lp-open" id="lp-open" target="_blank" rel="noopener">Open link ↗</a>
+    <p class="lp-desc" id="lp-desc"></p>
+    <div class="lp-actions">
+      <button type="button" class="lp-expand" id="lp-expand">Expand here ⤢</button>
+      <a class="lp-open" id="lp-open" target="_blank" rel="noopener">Open link ↗</a>
+    </div>
+  </div>
+</div>
+
+<!-- Lightbox for documents and video -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Document viewer">
+  <div class="lightbox-inner" id="lb-inner">
+    <div class="lightbox-bar">
+      <span class="lb-title" id="lb-title"></span>
+      <span class="lb-actions"><a id="lb-open" target="_blank" rel="noopener">Open in new tab ↗</a><button type="button" id="lb-close">Close ✕</button></span>
+    </div>
+    <iframe id="lb-frame" title="Embedded document" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
   </div>
 </div>
 <script>
   (function () {
-    var pv = document.getElementById('link-preview');
-    var shot = document.getElementById('lp-shot');
-    var status = document.getElementById('lp-status');
-    var fav = document.getElementById('lp-fav');
-    var host = document.getElementById('lp-host');
-    var title = document.getElementById('lp-title');
-    var open = document.getElementById('lp-open');
+    var $ = function (id) { return document.getElementById(id); };
+    var pv = $('link-preview'), shot = $('lp-shot'), status = $('lp-status'), fav = $('lp-fav'),
+        host = $('lp-host'), title = $('lp-title'), desc = $('lp-desc'), open = $('lp-open'), expand = $('lp-expand');
+    var lb = $('lightbox'), lbInner = $('lb-inner'), lbFrame = $('lb-frame'), lbTitle = $('lb-title'), lbOpen = $('lb-open');
     var canHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    var SELECTOR = '.mbr-section-btn a, a.proof';
     var failed = {};
     var active = null, hideTimer = null;
 
+    function driveId(url) { var m = url.match(/drive\.google\.com\/file\/d\/([^/?#]+)/); return m && m[1]; }
+    function ytId(url) { var m = url.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/)([\w-]{6,})/); return m && m[1]; }
+
+    function shotUrl(url) {
+      var d = driveId(url), y = ytId(url);
+      if (d) return 'https://drive.google.com/thumbnail?id=' + d + '&sz=w900';
+      if (y) return 'https://i.ytimg.com/vi/' + y + '/hqdefault.jpg';
+      return 'https://image.thum.io/get/width/900/crop/1100/noanimate/' + url;
+    }
+    function embedUrl(url) {
+      var d = driveId(url), y = ytId(url);
+      if (d) return { src: 'https://drive.google.com/file/d/' + d + '/preview', video: false };
+      if (y) return { src: 'https://www.youtube-nocookie.com/embed/' + y + '?autoplay=1', video: true };
+      return null;
+    }
+
     function place(a) {
-      var r = a.getBoundingClientRect(), w = pv.offsetWidth, h = pv.offsetHeight, m = 12;
+      var r = a.getBoundingClientRect(), m = 12, gap = 10;
+      var above = r.top - gap - m, below = window.innerHeight - r.bottom - gap - m;
+      pv.classList.remove('compact');
+      if (pv.offsetHeight > Math.max(above, below)) pv.classList.add('compact');
+      var w = pv.offsetWidth, h = pv.offsetHeight;
       var left = Math.min(Math.max(m, r.left + r.width / 2 - w / 2), window.innerWidth - w - m);
-      var top = r.top - h - 10;
-      if (top < m) top = r.bottom + 10;
+      var top = (h <= above || above >= below) ? r.top - h - gap : r.bottom + gap;
       pv.style.left = left + 'px';
       pv.style.top = top + 'px';
     }
 
-    function show(a, pinned) {
+    function show(a) {
       clearTimeout(hideTimer);
+      if (active === a && pv.classList.contains('show')) return;
       active = a;
       var url = a.href, hn = new URL(url).hostname;
       host.textContent = hn.replace(/^www\./, '');
       fav.src = 'https://www.google.com/s2/favicons?sz=32&domain=' + hn;
       title.textContent = a.getAttribute('data-preview') || a.textContent.trim();
+      desc.textContent = a.getAttribute('data-desc') || '';
+      desc.style.display = desc.textContent ? '' : 'none';
       open.href = url;
+      pv.classList.toggle('embeddable', !!embedUrl(url));
       shot.classList.remove('loaded');
       shot.style.backgroundImage = '';
       status.textContent = failed[url] ? 'Preview unavailable' : 'Loading preview…';
@@ -385,9 +486,8 @@
           shot.classList.add('loaded');
         };
         img.onerror = function () { failed[url] = 1; if (active === a) status.textContent = 'Preview unavailable'; };
-        img.src = 'https://image.thum.io/get/width/600/crop/900/noanimate/' + url;
+        img.src = shotUrl(url);
       }
-      pv.classList.toggle('pinned', !!pinned);
       pv.classList.add('show');
       pv.setAttribute('aria-hidden', 'false');
       place(a);
@@ -396,30 +496,64 @@
     function hide(delay) {
       clearTimeout(hideTimer);
       hideTimer = setTimeout(function () {
-        pv.classList.remove('show', 'pinned');
+        pv.classList.remove('show');
         pv.setAttribute('aria-hidden', 'true');
         active = null;
       }, delay || 0);
     }
 
-    document.querySelectorAll('.mbr-section-btn a, a.pub-highlight').forEach(function (a) {
+    function openLightbox(a) {
+      var e = embedUrl(a.href);
+      if (!e) return;
+      lbTitle.textContent = a.getAttribute('data-preview') || a.textContent.trim();
+      lbOpen.href = a.href;
+      lbInner.classList.toggle('video', e.video);
+      lbFrame.src = e.src;
+      lb.classList.add('open');
+      document.body.style.overflow = 'hidden';
+      hide();
+    }
+    function closeLightbox() {
+      lb.classList.remove('open');
+      lbFrame.src = 'about:blank';
+      document.body.style.overflow = '';
+    }
+
+    document.querySelectorAll(SELECTOR).forEach(function (a) {
       if (canHover) {
-        a.addEventListener('mouseenter', function () { show(a, false); });
-        a.addEventListener('mouseleave', function () { hide(120); });
-        a.addEventListener('focus', function () { show(a, false); });
-        a.addEventListener('blur', function () { hide(120); });
+        var intent = null;
+        a.addEventListener('mouseenter', function () {
+          // If another preview is open, wait a little longer so links crossed on the way to it don't swap it.
+          // A short delay also keeps a quick pass over a link from popping a preview.
+          clearTimeout(intent);
+          if (active === a && pv.classList.contains('show')) { show(a); return; }
+          intent = setTimeout(function () { show(a); }, pv.classList.contains('show') ? 220 : 120);
+        });
+        a.addEventListener('mouseleave', function () { clearTimeout(intent); hide(250); });
+        a.addEventListener('focus', function () { show(a); });
+        a.addEventListener('blur', function () { hide(250); });
       } else {
         a.addEventListener('click', function (e) {
           if (active === a && pv.classList.contains('show')) return; // second tap opens the link
           e.preventDefault();
-          show(a, true);
+          show(a);
         });
       }
     });
+
+    pv.addEventListener('mouseenter', function () { clearTimeout(hideTimer); });
+    pv.addEventListener('mouseleave', function () { hide(150); });
+    expand.addEventListener('click', function () { if (active) openLightbox(active); });
+    $('lb-close').addEventListener('click', closeLightbox);
+    lb.addEventListener('click', function (e) { if (e.target === lb) closeLightbox(); });
+
     document.addEventListener('click', function (e) {
-      if (!canHover && active && !pv.contains(e.target) && !e.target.closest('.mbr-section-btn a, a.pub-highlight')) hide();
+      if (!canHover && active && !pv.contains(e.target) && !e.target.closest(SELECTOR)) hide();
     });
-    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') hide(); });
+    document.addEventListener('keydown', function (e) {
+      if (e.key !== 'Escape') return;
+      if (lb.classList.contains('open')) closeLightbox(); else hide();
+    });
     window.addEventListener('scroll', function () { if (active) place(active); }, { passive: true });
   })();
 </script>
