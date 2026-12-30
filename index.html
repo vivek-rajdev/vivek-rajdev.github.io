@@ -21,7 +21,8 @@
     margin-bottom: 2rem;
   }
 
-  .features4 .col-12.col-lg-6 {
+  .features4 .col-12.col-lg-6,
+  .features4 .col-12.col-lg-4 {
     display: flex !important;
     flex-direction: column;
     padding-left: 15px;
@@ -76,15 +77,40 @@
   }
 
   .features4.cid-taL8OYEFwk,
-  .features4.cid-taL98kcuVK {
+  .features4.cid-taL98kcuVK,
+  .features4.cid-stanford {
     padding-bottom: 1rem;
   }
 
   @media (max-width: 991px) {
-    .features4 .col-12.col-lg-6 {
+    .features4 .col-12.col-lg-6,
+    .features4 .col-12.col-lg-4 {
       margin-bottom: 1.5rem;
     }
   }
+  /* Small section label above the Stanford clubs */
+  .section-label { font-family: 'Jost', sans-serif; font-size: 0.85rem; letter-spacing: 0.12em; text-transform: uppercase; color: #767676; margin: 0 0 1rem; }
+
+  /* Publication highlight inside the Our Voice card */
+  .pub-highlight { display: flex; gap: 1rem; align-items: center; background: #ffffff; border-radius: 10px; padding: 0.9rem 1rem; margin-top: 1rem; text-decoration: none !important; color: inherit !important; border: 1px solid #e6e6e6; transition: box-shadow 0.2s ease; }
+  .pub-highlight:hover { box-shadow: 0 6px 18px rgba(0,0,0,0.08); }
+  .pub-highlight img { width: 64px; height: auto; border-radius: 3px; box-shadow: 0 4px 10px rgba(0,0,0,0.18); flex-shrink: 0; }
+  .pub-highlight .pub-kicker { display: block; font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: #767676; margin-bottom: 0.2rem; }
+  .pub-highlight .pub-title { display: block; font-weight: 500; font-size: 0.95rem; line-height: 1.35; }
+  .pub-highlight .pub-book { display: block; font-size: 0.82rem; color: #767676; margin-top: 0.2rem; }
+
+  /* Link preview popover */
+  .link-preview { position: fixed; z-index: 9999; width: 300px; background: #ffffff; border-radius: 12px; box-shadow: 0 14px 40px rgba(0,0,0,0.18); overflow: hidden; pointer-events: none; opacity: 0; transform: translateY(6px); transition: opacity 0.15s ease, transform 0.15s ease; font-family: 'Jost', sans-serif; }
+  .link-preview.show { opacity: 1; transform: translateY(0); }
+  .link-preview.pinned { pointer-events: auto; }
+  .link-preview .lp-shot { height: 165px; background: #f5f5f5 center top / cover no-repeat; display: flex; align-items: center; justify-content: center; color: #999; font-size: 0.85rem; }
+  .link-preview .lp-shot.loaded .lp-status { display: none; }
+  .link-preview .lp-body { padding: 0.75rem 0.9rem 0.9rem; }
+  .link-preview .lp-site { display: flex; align-items: center; gap: 6px; font-size: 0.78rem; color: #767676; margin-bottom: 0.2rem; }
+  .link-preview .lp-site img { width: 14px; height: 14px; border-radius: 3px; }
+  .link-preview .lp-title { font-weight: 500; font-size: 0.95rem; line-height: 1.3; color: #232323; }
+  .link-preview .lp-open { display: none; margin-top: 0.6rem; font-size: 0.85rem; color: #232323; text-decoration: underline; }
+  .link-preview.pinned .lp-open { display: inline-block; }
 </style>
 <script>
   window.dataLayer = window.dataLayer || [];
@@ -158,7 +184,7 @@
                 <div class="text-wrapper">
                     <h3 class="mbr-section-title mbr-fonts-style mb-3 display-2">
                         <strong>About Me</strong></h3>
-                    <p class="mbr-text mbr-fonts-style display-7">Hi! I’m Vivek, a senior in High School at Khan Lab School with a passion for studying the intersections of Data Science, Political Science, Public Policy, Education, Sociology, and more. Feel free to explore some of the work I’ve done, and don’t hesitate to reach out using the links below. Thanks so much for stopping by!</p>
+                    <p class="mbr-text mbr-fonts-style display-7">Hi! I’m Vivek, a student at Stanford University with a passion for studying the intersections of Data Science, Political Science, Public Policy, Education, Sociology, and more. Feel free to explore some of the work I’ve done, and don’t hesitate to reach out using the links below. Thanks so much for stopping by!</p>
                 </div>
             </div>
         </div>
@@ -178,8 +204,17 @@
                                 
                                 <h5 class="card-title mbr-fonts-style display-5">
                                     <strong>Our Voice Initative at Stanford University School of Medicine</strong></h5>
-                                <p class="mbr-text mbr-fonts-style mb-5 display-4">I piloted and helped developed a standardized impact-evaluation framework for adolescent-led Our Voice (OV) projects, drawing on case studies and applications of the methodology across diverse communities. The framework was developed with close guidance and mentorship from three advisors throughout the research process, and I authored and defended a thesis examining its development and application. The work was designed to strengthen how community engagement, implementation, health-related outcomes, and built-environment impacts can be assessed within adolescent-led OV projects, while recognizing the methodological limitations and needed adapatations for implementation. I also facilitated a conservation-focused pilot exploring how the OV methodology could be adapted for integration into national scouting programs. Findings from this work are being published as part of a forthcoming Springer Nature book.<br><br></p>
-                                <div class="mbr-section-btn"><a href="https://med.stanford.edu/ourvoice.html" target="_blank" class="btn btn-secondary display-4">Our Voice General Site</a><a href="https://drive.google.com/file/d/16lopc1qzwgXBaQ_ja5z_nFVfBMRwLyfS/view?usp=sharing" target="_blank" class="btn btn-secondary display-4">Thesis Defense Slides</a><a href="https://drive.google.com/file/d/1q9ZcpaD8QAtKiDSNtGz0YYbmzppXTvMQ/view?usp=sharing" target="_blank" class="btn btn-secondary display-4">Successfully Defended Paper</a></div>
+                                <p class="mbr-text mbr-fonts-style mb-5 display-4">I piloted and helped developed a standardized impact-evaluation framework for adolescent-led Our Voice (OV) projects, drawing on case studies and applications of the methodology across diverse communities. The framework was developed with close guidance and mentorship from three advisors throughout the research process, and I authored and defended a thesis examining its development and application. The work was designed to strengthen how community engagement, implementation, health-related outcomes, and built-environment impacts can be assessed within adolescent-led OV projects, while recognizing the methodological limitations and needed adapatations for implementation. I also facilitated a conservation-focused pilot exploring how the OV methodology could be adapted for integration into national scouting programs. Findings from this work are now published in a Springer Nature book, where I am the primary author of Chapter 22.
+                                    <a class="pub-highlight" href="https://link.springer.com/chapter/10.1007/978-3-032-38298-6_22" target="_blank" data-preview="Chapter 22: Empowering Youth Through the Our Voice Method">
+                                        <img src="https://media.springernature.com/w153/springer-static/cover/book/978-3-032-38298-6.jpg" alt="Book cover: Community Voices Building Healthier Choices Together" loading="lazy">
+                                        <span>
+                                            <span class="pub-kicker">Published · Primary Author</span>
+                                            <span class="pub-title">Empowering Youth Through the Our Voice Method: A Pilot Study Exploring Youth-Led Community Advocacy, Fremont, California</span>
+                                            <span class="pub-book">Ch. 22 in <em>Community Voices Building Healthier Choices Together</em> (Springer Nature, 2026)</span>
+                                        </span>
+                                    </a>
+                                </p>
+                                <div class="mbr-section-btn"><a href="https://link.springer.com/chapter/10.1007/978-3-032-38298-6_22" target="_blank" class="btn btn-secondary display-4" data-preview="Chapter 22 on Springer Nature">Published Chapter</a><a href="https://med.stanford.edu/ourvoice.html" target="_blank" class="btn btn-secondary display-4">Our Voice General Site</a><a href="https://drive.google.com/file/d/16lopc1qzwgXBaQ_ja5z_nFVfBMRwLyfS/view?usp=sharing" target="_blank" class="btn btn-secondary display-4">Thesis Defense Slides</a><a href="https://drive.google.com/file/d/1q9ZcpaD8QAtKiDSNtGz0YYbmzppXTvMQ/view?usp=sharing" target="_blank" class="btn btn-secondary display-4">Successfully Defended Paper</a></div>
                             </div>
                         </div>
                     </div>
@@ -234,7 +269,7 @@
                             <div class="text-wrapper">
                                 <h5 class="card-title mbr-fonts-style display-5">
                                     <strong>Scouting America</strong></h5>
-                                <p class="mbr-text mbr-fonts-style mb-5 display-4">I’ve been involved in Scouting since first grade and currently serve as a Life Scout and two-time Senior Patrol Leader of Troop 447, one of Fremont’s oldest and most established troops. Being elected SPL twice—an uncommon honor in our troop—reflects the leadership and trust I’ve built over years of service. I’ve doubled recruitment, expanded troop engagement, and organized key events including annual calendars, campouts, service projects, and fundraisers like our pancake breakfast, which raised over $4,500. I’ve also signed off on over 100 advancement requirements and mentored younger Scouts in core skills like first aid, navigation, cooking, and community responsibility. In Summer 2024, I was one of the few Scouts invited to serve as a Counselor-in-Training at Camp Royaneh, the oldest Boy Scout camp west of the Mississippi, where I worked on the Nature team teaching conservation and environmental ethics. I’m now completing my final requirements for Eagle.</p>
+                                <p class="mbr-text mbr-fonts-style mb-5 display-4">I’ve been involved in Scouting since first grade and am an Eagle Scout and two-time Senior Patrol Leader of Troop 447, one of Fremont’s oldest and most established troops. Being elected SPL twice—an uncommon honor in our troop—reflects the leadership and trust I’ve built over years of service. I’ve doubled recruitment, expanded troop engagement, and organized key events including annual calendars, campouts, service projects, and fundraisers like our pancake breakfast, which raised over $4,500. I’ve also signed off on over 100 advancement requirements and mentored younger Scouts in core skills like first aid, navigation, cooking, and community responsibility. In Summer 2024, I was one of the few Scouts invited to serve as a Counselor-in-Training at Camp Royaneh, the oldest Boy Scout camp west of the Mississippi, where I worked on the Nature team teaching conservation and environmental ethics.</p>
                                 <div class="mbr-section-btn"><a href="https://www.troopwebhost.org/Troop447Fremont/" target="_blank" class="btn btn-secondary display-4">Troop 447</a><a href="https://drive.google.com/file/d/105UyHe7ThZeGkoLYNwS7zFaLBligWfy1/view?usp=sharing" target="_blank" class="btn btn-secondary display-4">Royaneh Certification</a></div>
                             </div>
                         </div>
@@ -246,8 +281,147 @@
     </div>
 </section>
 
+<section data-bs-version="5.1" class="features4 cid-stanford" id="features5-stanford">
+    <div class="container">
+        <p class="section-label">At Stanford</p>
+        <div class="row">
+            <div class="col-12 col-lg-4">
+                <div class="card-wrapper">
+                    <div class="row">
+                        <div class="col-12">
+                            <div class="text-wrapper">
+                                <h5 class="card-title mbr-fonts-style display-5">
+                                    <strong>Stanford Pre-Business Association</strong></h5>
+                                <p class="mbr-text mbr-fonts-style mb-5 display-4">A member of Stanford’s largest undergraduate business organization, where student teams take on hands-on client projects across consulting, finance, marketing, and tech.</p>
+                                <div class="mbr-section-btn"><a href="https://spba.groups.stanford.edu/" target="_blank" class="btn btn-secondary display-4" data-preview="Stanford Pre-Business Association">SPBA Site</a></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-12 col-lg-4">
+                <div class="card-wrapper">
+                    <div class="row">
+                        <div class="col-12">
+                            <div class="text-wrapper">
+                                <h5 class="card-title mbr-fonts-style display-5">
+                                    <strong>Cardinal Policy Group</strong></h5>
+                                <p class="mbr-text mbr-fonts-style mb-5 display-4">A member of a student-run policy research group that helps California legislators and policy organizations research social issues and develop solutions.</p>
+                                <div class="mbr-section-btn"><a href="https://www.cardinalpolicygroup.com/" target="_blank" class="btn btn-secondary display-4" data-preview="Stanford Cardinal Policy Group">CPG Site</a><a href="https://www.cardinalpolicygroup.com/policyreports" target="_blank" class="btn btn-secondary display-4" data-preview="Cardinal Policy Group Reports">Policy Reports</a></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-12 col-lg-4">
+                <div class="card-wrapper">
+                    <div class="row">
+                        <div class="col-12">
+                            <div class="text-wrapper">
+                                <h5 class="card-title mbr-fonts-style display-5">
+                                    <strong>Stanford Scholars of Finance</strong></h5>
+                                <p class="mbr-text mbr-fonts-style mb-5 display-4">A member of the Stanford chapter of a national organization focused on developing principled, values-driven leaders in finance.</p>
+                                <div class="mbr-section-btn"><a href="https://scholarsoffinance.org/" target="_blank" class="btn btn-secondary display-4" data-preview="Scholars of Finance">SOF Site</a><a href="https://www.instagram.com/sof.stanford/" target="_blank" class="btn btn-secondary display-4" data-preview="@sof.stanford on Instagram">Stanford Chapter</a></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
 <section data-bs-version="5.1" class="footer3 cid-taL3ZPvjwo" once="footers" id="footer3-k"><div class="container"><div class="media-container-row"><a href="https://www.linkedin.com/in/vivrajdev/" target="_blank" rel="noopener noreferrer" aria-label="Vivek Rajdev on LinkedIn" title="LinkedIn" style="display:inline-block;line-height:0;opacity:.85;"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="36" height="36" fill="#ffffff" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a></div></div></section>
   
   
+<!-- Link preview popover (hover on desktop, first tap on touch) -->
+<div class="link-preview" id="link-preview" aria-hidden="true">
+  <div class="lp-shot" id="lp-shot"><span class="lp-status" id="lp-status">Loading preview…</span></div>
+  <div class="lp-body">
+    <div class="lp-site"><img id="lp-fav" alt=""><span id="lp-host"></span></div>
+    <div class="lp-title" id="lp-title"></div>
+    <a class="lp-open" id="lp-open" target="_blank" rel="noopener">Open link ↗</a>
+  </div>
+</div>
+<script>
+  (function () {
+    var pv = document.getElementById('link-preview');
+    var shot = document.getElementById('lp-shot');
+    var status = document.getElementById('lp-status');
+    var fav = document.getElementById('lp-fav');
+    var host = document.getElementById('lp-host');
+    var title = document.getElementById('lp-title');
+    var open = document.getElementById('lp-open');
+    var canHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    var failed = {};
+    var active = null, hideTimer = null;
+
+    function place(a) {
+      var r = a.getBoundingClientRect(), w = pv.offsetWidth, h = pv.offsetHeight, m = 12;
+      var left = Math.min(Math.max(m, r.left + r.width / 2 - w / 2), window.innerWidth - w - m);
+      var top = r.top - h - 10;
+      if (top < m) top = r.bottom + 10;
+      pv.style.left = left + 'px';
+      pv.style.top = top + 'px';
+    }
+
+    function show(a, pinned) {
+      clearTimeout(hideTimer);
+      active = a;
+      var url = a.href, hn = new URL(url).hostname;
+      host.textContent = hn.replace(/^www\./, '');
+      fav.src = 'https://www.google.com/s2/favicons?sz=32&domain=' + hn;
+      title.textContent = a.getAttribute('data-preview') || a.textContent.trim();
+      open.href = url;
+      shot.classList.remove('loaded');
+      shot.style.backgroundImage = '';
+      status.textContent = failed[url] ? 'Preview unavailable' : 'Loading preview…';
+      if (!failed[url]) {
+        var img = new Image();
+        img.onload = function () {
+          if (active !== a) return;
+          if (img.naturalWidth < 50) { failed[url] = 1; status.textContent = 'Preview unavailable'; return; }
+          shot.style.backgroundImage = 'url("' + img.src + '")';
+          shot.classList.add('loaded');
+        };
+        img.onerror = function () { failed[url] = 1; if (active === a) status.textContent = 'Preview unavailable'; };
+        img.src = 'https://image.thum.io/get/width/600/crop/900/noanimate/' + url;
+      }
+      pv.classList.toggle('pinned', !!pinned);
+      pv.classList.add('show');
+      pv.setAttribute('aria-hidden', 'false');
+      place(a);
+    }
+
+    function hide(delay) {
+      clearTimeout(hideTimer);
+      hideTimer = setTimeout(function () {
+        pv.classList.remove('show', 'pinned');
+        pv.setAttribute('aria-hidden', 'true');
+        active = null;
+      }, delay || 0);
+    }
+
+    document.querySelectorAll('.mbr-section-btn a, a.pub-highlight').forEach(function (a) {
+      if (canHover) {
+        a.addEventListener('mouseenter', function () { show(a, false); });
+        a.addEventListener('mouseleave', function () { hide(120); });
+        a.addEventListener('focus', function () { show(a, false); });
+        a.addEventListener('blur', function () { hide(120); });
+      } else {
+        a.addEventListener('click', function (e) {
+          if (active === a && pv.classList.contains('show')) return; // second tap opens the link
+          e.preventDefault();
+          show(a, true);
+        });
+      }
+    });
+    document.addEventListener('click', function (e) {
+      if (!canHover && active && !pv.contains(e.target) && !e.target.closest('.mbr-section-btn a, a.pub-highlight')) hide();
+    });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') hide(); });
+    window.addEventListener('scroll', function () { if (active) place(active); }, { passive: true });
+  })();
+</script>
 </body>
 </html>
